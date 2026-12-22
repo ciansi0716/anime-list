@@ -103,7 +103,7 @@ function rebuildData() {
         }
         if (p.status) {
             merged.status = p.status;
-            merged.statusText = { watched:'已觀看', unwatched:'未觀看', dropped:'沒興趣' }[p.status] || '未觀看';
+            merged.statusText = { watched:'已觀看', unwatched:'未觀看', dropped:'沒興趣', partial_watched:'部分看完' }[p.status] || '未觀看';
         }
         if (!inCatalog && p.webScore !== undefined && p.webScore !== null) merged.webScore = p.webScore;
         if (!inCatalog && p.finished !== undefined && p.finished !== null) merged.finished = p.finished;
@@ -319,7 +319,7 @@ function applyFilterAndSort() {
         let matched = members.filter(passes);
         if (category === 'partial_watched') {
             // 部分看完：多季中至少一季已觀看、至少一季未觀看
-            const partial = members.length > 1 && members.some(m => m.status === 'watched') && members.some(m => m.status === 'unwatched');
+            const partial = members.some(m => m.status === 'partial_watched') || (members.length > 1 && members.some(m => m.status === 'watched') && members.some(m => m.status === 'unwatched'));
             if (!partial || matched.length === 0) continue;
             // 篩未完結時只直接顯示符合的季，不把整組都攤開
             if (finishedFilter !== 'unfinished') matched = members;
@@ -517,7 +517,7 @@ function openDetailModalInner(anime) {
     const statusSelect = document.getElementById('modal-status');
     if (statusSelect) { statusSelect.value = anime.status;
     statusSelect.onchange = async () => {
-        const map = { watched:['已觀看','TRUE'], unwatched:['未觀看','FALSE'], dropped:['沒興趣','沒興趣'] };
+        const map = { watched:['已觀看','TRUE'], unwatched:['未觀看','FALSE'], dropped:['沒興趣','沒興趣'], partial_watched:['部分看完','partial_watched'] };
         anime.status = statusSelect.value;
         anime.statusText = map[anime.status][0];
         updateModalScore(anime);
@@ -597,7 +597,7 @@ function openDetailModalInner(anime) {
 // 詳細頁直接編輯儲存（存到自己的個人清單，不跳警告框）
 async function saveAnimeFields(anime, changes) {
     if (!requireLogin()) return;
-    const statusMap = { TRUE:'watched', FALSE:'unwatched', '沒興趣':'dropped' };
+    const statusMap = { TRUE:'watched', FALSE:'unwatched', '沒興趣':'dropped', partial_watched:'partial_watched' };
     if (changes.title !== undefined && isAdmin()) {
         try { await persistCatalog(anime.id, { title: changes.title, date: anime.date || '', episodes: anime.episodes || '', image: anime.image || '', type: anime.type || 'single', finished: anime.finished ?? null, webScore: anime.webScore ?? null, deleted: false }); } catch (e) { console.error('共用目錄更新失敗', e); }
     }

@@ -294,7 +294,7 @@ header h1, .header-row h1 { color:#4a2c3a; font-weight:800; }
 .row-meta { color:#b98a9a; }
 .expand-btn { border:none; background:#ffeef3; color:#e75480; border-radius:999px; font-weight:700; }
 .status-badge { border-radius:999px; }
-.watched { background:#22c55e; } .unwatched { background:#9ca3af; } .dropped { background:#f59e0b; } .all-watched { background:#9333ea; }
+.watched { background:#22c55e; } .partial_watched { background:#9333ea; } .unwatched { background:#9ca3af; } .dropped { background:#f59e0b; } .all-watched { background:#9333ea; }
 
 /* 詳細頁 */
 .modal { background:rgba(74,44,58,.45); }

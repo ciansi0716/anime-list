@@ -16,48 +16,50 @@
 <meta name="google-adsense-account" content="ca-pub-5406477985601815">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5406477985601815" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TVSeries", "name": "科學一方通行（外傳）", "url": "https://ciansi0716.github.io/anime-list/anime/0139-09.html", "image": "https://img.linetv.tw/large/drama/9976-poster.jpg", "description": "《科學一方通行（外傳）》，2019 年動畫，共 12 集，已完結，網評 5.2。在動畫清單查看封面與播出日期，登入後可加入個人清單記錄觀看狀態與評分。", "inLanguage": "zh-TW", "datePublished": "2019-07-12", "numberOfEpisodes": 12, "aggregateRating": {"@type": "AggregateRating", "ratingValue": 5.2, "bestRating": 10, "ratingCount": 1}}</script>
-<style>*{box-sizing:border-box}html,body{touch-action:manipulation}body{font-family:'Microsoft JhengHei',sans-serif;background:linear-gradient(180deg,#fff5f7,#ffeef3);color:#4a2c3a;min-height:100vh;margin:0;padding:10px 16px}
-.detail-content{background:#fff;padding:0;border-radius:20px;overflow:hidden;max-width:min(520px,calc(100vw - 16px));width:min(520px,calc(100vw - 16px));margin:16px auto;box-shadow:0 6px 18px rgba(255,122,162,.25)}
-.detail-hero{position:relative;aspect-ratio:1/1;max-height:62vh}
-.detail-hero img{width:100%;height:100%;object-fit:cover;display:block}
-.detail-hero h1{position:absolute;left:14px;right:14px;bottom:10px;margin:0;color:#fff;font-size:1.3rem;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.55)}
-.close-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;background:rgba(255,255,255,.92);border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#4a2c3a;z-index:2;text-decoration:none}
-.finished-badge{position:absolute;left:10px;top:10px;z-index:2;color:#fff;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.finished-badge.finished{background:#16a34a}.finished-badge.unfinished{background:#f59e0b}
-.score-overlay{position:absolute;right:0;bottom:0;z-index:2;padding:18px 10px 8px 36px;font-size:.9rem;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);background:linear-gradient(to top left,rgba(0,0,0,.65),rgba(0,0,0,0));line-height:1.2;white-space:nowrap}
-.detail-body{padding:14px;box-sizing:border-box;max-width:100%;overflow-x:hidden}
-.detail-tags{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;max-width:100%}
-.detail-tag{background:#ffeef3;color:#e75480;border-radius:999px;padding:5px 11px;font-size:.85rem;font-weight:700;white-space:nowrap}
-.modal-links{display:flex;gap:6px;margin-top:14px}
-.btn-link{flex:1;text-align:center;border-radius:999px;padding:10px 2px;font-size:.9rem;white-space:nowrap;text-decoration:none;color:#fff;font-weight:bold}
-.btn-link.baha{background:#ff7aa2}.btn-link.bili{background:#00a1d6}
-.btn-link.google{background:#fff;color:#e75480;border:1.5px solid #ffd6e2}
-.ad{border:2px dashed #ffb7d1;border-radius:12px;padding:22px;text-align:center;color:#c24b78;margin:16px auto;background:#fff;font-size:13px;max-width:min(520px,calc(100vw - 16px))}
-.btn{display:block;background:#ff7fab;color:#fff;text-align:center;border-radius:999px;padding:13px;margin:10px auto 22px;font-weight:700;text-decoration:none;max-width:min(520px,calc(100vw - 16px))}</style>
+<link rel="stylesheet" href="../seo.css">
 </head>
 <body>
-<div class="detail-content">
-<div class="detail-hero">
-<img src="https://img.linetv.tw/large/drama/9976-poster.jpg" alt="科學一方通行（外傳） 封面" referrerpolicy="no-referrer" onerror="imgRetry(this)">
-<div class="finished-badge finished">已完結</div>
+<div class="wrap">
+<div class="hero">
+<img id="cover" src="https://img.linetv.tw/large/drama/9976-poster.jpg" alt="科學一方通行（外傳） 封面" referrerpolicy="no-referrer" onerror="imgRetry(this)">
+<div id="finished" class="finished-badge finished">已完結</div>
 <a class="close-btn" href="../" aria-label="回動畫清單">&times;</a>
-<h1>科學一方通行（外傳）</h1>
-<div class="score-overlay">⭐5.2</div>
+<div class="score-overlay" id="score-overlay">⭐5.2</div>
+<div class="fade"></div>
 </div>
-<div class="detail-body">
-<div class="detail-tags">
-<span class="detail-tag">12集</span>
-<span class="detail-tag">2019-07-12</span>
+<div class="body">
+<h1 id="title" contenteditable="true" spellcheck="false" title="點一下直接改名稱">科學一方通行（外傳）</h1>
+<div class="tags">
+<select id="status-select" aria-label="狀態">
+<option value="">狀態</option>
+<option value="unwatched">⚪未看完</option>
+<option value="partial_watched">🟣部分看完</option>
+<option value="dropped">🟠沒興趣</option>
+<option value="watched">🟢已觀看</option>
+</select>
+<span class="tag" id="eps">🎬 12 集</span>
+<span class="tag" id="date">📅 2019-07-12</span>
+<span class="web-score" id="web-score">⭐ 5.2</span>
+<button id="btn-edit" type="button" title="修改">✏️</button>
 </div>
+<div class="card">
+<div class="lab">我的評分</div>
+<div class="stars" id="stars"></div>
+<div class="lab" style="margin-top:10px">備註</div>
+<div id="note" contenteditable="true" spellcheck="false" data-placeholder="寫點什麼…" title="點一下直接打字"></div>
+</div>
+<div class="login-bar"><span id="login-hint">登入 Google 後可存你的狀態、評分、備註。</span><button id="btn-login" type="button">Google 登入</button></div>
 <div class="modal-links">
-<a href="https://ani.gamer.com.tw/search.php?keyword=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C%EF%BC%88%E5%A4%96%E5%82%B3%EF%BC%89" target="_blank" rel="noopener" class="btn-link baha">動畫瘋</a>
-<a href="https://search.bilibili.com/all?keyword=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C%EF%BC%88%E5%A4%96%E5%82%B3%EF%BC%89" target="_blank" rel="noopener" class="btn-link bili">Bilibili</a>
-<a href="https://www.google.com/search?q=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C%EF%BC%88%E5%A4%96%E5%82%B3%EF%BC%89" target="_blank" rel="noopener" class="btn-link google">Google</a>
-</div>
+<a id="link-bahamut" href="https://ani.gamer.com.tw/search.php?keyword=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C" target="_blank" rel="noopener" class="btn-link">動畫瘋</a>
+<a id="link-bilibili" href="https://search.bilibili.com/all?keyword=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C" target="_blank" rel="noopener" class="btn-link">Bilibili</a>
+<a id="link-google" href="https://www.google.com/search?q=%E7%A7%91%E5%AD%B8%E4%B8%80%E6%96%B9%E9%80%9A%E8%A1%8C" target="_blank" rel="noopener" class="btn-link">Google</a>
 </div>
 </div>
 <div class="ad">廣告</div>
 <a class="btn" href="../">看全部 3,140 部動畫清單</a>
-<script>function imgRetry(img){var t=Number(img.dataset.tries||0);if(t>=3){img.onerror=null;return}img.dataset.tries=t+1;var b=img.dataset.orig||img.src;img.dataset.orig=b;setTimeout(function(){img.src=b+(b.indexOf('?')>-1?'&':'?')+'retry='+(t+1)},800*(t+1))}</script>
+</div>
+<script>window.ANIME={"id": "0139-09", "name": "科學一方通行（外傳）", "date": "2019-07-12", "episodes": 12, "image": "https://img.linetv.tw/large/drama/9976-poster.jpg", "webScore": 5.2, "finished": "已完結", "type": "multi"};</script>
+<script src="../firebase-config.js"></script>
+<script src="../seo.js"></script>
 </body>
 </html>

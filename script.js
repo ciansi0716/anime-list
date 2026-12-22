@@ -5,6 +5,17 @@
 // 未設定前為示範模式，存在瀏覽器本機。
 const defaultImg = "https://placehold.co/200x300/e0e0e0/333333?text=待更新&font=roboto";
 
+// 圖片載入失敗自動重試（Bangumi 等圖床同時載入太多會斷線，重試通常就好）
+window.__imgRetry = function(img) {
+    const tries = Number(img.dataset.tries || 0);
+    if (tries >= 3 || img.src.includes('placehold.co')) { img.onerror = null; img.src = defaultImg; return; }
+    img.dataset.tries = tries + 1;
+    const base = img.dataset.orig || img.src;
+    img.dataset.orig = base;
+    setTimeout(() => { img.src = base + (base.includes('?') ? '&' : '?') + 'retry=' + (tries + 1); }, 800 * (tries + 1));
+};
+
+
 let allAnimeData = [];
 let currentFilteredData = [];
 
@@ -379,7 +390,7 @@ function rowHtml(anime, group, isRep, filtering, hideExpand = false) {
     const expanded = expandedSeries.has(group.key);
     return `
         <div class="card-img-wrap">
-            <img class="row-img" src="${escapeHtml(displayImg)}" onerror="this.src='${defaultImg}'" alt="${escapeHtml(anime.title)}" loading="lazy" referrerpolicy="no-referrer">
+            <img class="row-img" src="${escapeHtml(displayImg)}" onerror="window.__imgRetry(this)" alt="${escapeHtml(anime.title)}" loading="lazy" referrerpolicy="no-referrer">
             ${finishedBadgeHtml(anime)}
             ${cardScore ? `<div class="score-overlay">${escapeHtml(cardScore)}</div>` : ''}
         </div>
@@ -501,7 +512,7 @@ function openDetailModalInner(anime) {
     setText('modal-title', anime.title);
     const imgEl = document.getElementById('modal-img');
     imgEl.src = anime.image ? anime.image : defaultImg;
-    imgEl.onerror = function() { this.src = defaultImg; };
+    imgEl.referrerPolicy = "no-referrer"; imgEl.dataset.tries = 0; delete imgEl.dataset.orig; imgEl.onerror = function() { window.__imgRetry(this); };
     const statusSelect = document.getElementById('modal-status');
     if (statusSelect) { statusSelect.value = anime.status;
     statusSelect.onchange = async () => {

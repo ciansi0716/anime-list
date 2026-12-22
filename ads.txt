@@ -1,2 +1,1 @@
-# AdSense 審核通過後，把下面這行取消註解並換成你的發布商 ID：
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-5406477985601815, DIRECT, f08c47fec0942fa0

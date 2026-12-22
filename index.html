@@ -1,202 +1,187 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>動畫清單｜3,140 部動畫搜尋・季數・完結狀態・評分</title>
-<meta name="description" content="動畫清單收錄 3,140 部動畫，可搜尋名稱、依年份與完結狀態篩選，查看開播日期、集數與網路評分，找下一部想看的動畫。">
-<link rel="canonical" href="https://ciansi0716.github.io/anime-list/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="動畫清單">
-<meta property="og:description" content="3,140 部動畫搜尋・年份・完結狀態・評分，一頁找齊。">
-<meta property="og:url" content="https://ciansi0716.github.io/anime-list/">
-<meta name="twitter:card" content="summary">
-<!-- AdSense: 審核通過後把官方 script 貼在這裡，格式如下（把 ca-pub-XXXXXXXXXXXXXXXX 換成發布商 ID）：
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
-同時把下方 .ad-slot placeholder 換成 <ins class="adsbygoogle"> 廣告單元，並更新 ads.txt。 -->
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#fff5f8,#fff);color:#3a2b32}
-header{text-align:center;padding:22px 16px 6px}.ribbon{font-size:12px;letter-spacing:3px;color:#d96a92}
-h1{margin:4px 0;font-size:30px}.sub{color:#8a707c;font-size:14px}
-.controls{position:sticky;top:0;z-index:5;background:rgba(255,245,248,.95);backdrop-filter:blur(6px);padding:10px 12px;border-bottom:1px solid #f6d7e2}
-.search{width:100%;padding:12px 16px;border:1px solid #f2c4d6;border-radius:999px;font-size:16px;background:#fff;outline:none}
-.search:focus{border-color:#e7548c}
-.row{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-select{flex:1;min-width:0;padding:9px 6px;border:1px solid #f2c4d6;border-radius:999px;background:#fff;font-size:14px;color:#3a2b32}
-.count{padding:10px 14px 0;color:#8a707c;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
-@media(min-width:1100px){.grid{grid-template-columns:repeat(7,1fr)}}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(231,84,140,.10);cursor:pointer}
-.thumb{position:relative;aspect-ratio:3/4;background:linear-gradient(160deg,#f9c5d5,#f2a9c4)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.score{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.58);color:#fff;font-size:11px;border-radius:6px;padding:2px 6px}
-.fin{position:absolute;left:6px;top:6px;color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
-.fin.done{background:#3d9970}.fin.ing{background:#e8912d}
-.meta{padding:7px 8px 9px}.name{font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
-.info{font-size:11px;color:#8a707c;margin-top:3px}
-.ad-slot{grid-column:1/-1;border:2px dashed #f2a9c4;border-radius:14px;background:#fff;color:#d96a92;text-align:center;padding:22px 10px;font-size:14px}
-.more{display:block;margin:6px auto 20px;background:#e7548c;color:#fff;border:0;border-radius:999px;padding:13px 34px;font-size:16px;font-weight:700;cursor:pointer}
-footer{text-align:center;color:#8a707c;font-size:13px;padding:18px 16px 34px;line-height:1.9}
-footer a{color:#d96a92}
-dialog{border:0;border-radius:20px;padding:0;max-width:min(92vw,420px);width:100%}
-dialog::backdrop{background:rgba(58,43,50,.45)}
-.dimg{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f9c5d5}
-.dbody{padding:16px 18px 20px}.dname{font-size:20px;font-weight:800;line-height:1.4}
-.dinfo{color:#8a707c;line-height:1.9;margin-top:8px;font-size:15px}
-.close{margin-top:14px;width:100%;background:#e7548c;color:#fff;border:0;border-radius:999px;padding:12px;font-size:16px;font-weight:700;cursor:pointer}
-.tab{border:1px solid #f2c4d6;background:#fff;color:#3a2b32;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}.tab.on{background:#e7548c;color:#fff;border-color:#e7548c}.addbtn{display:block;width:100%;margin-top:8px;border:1px solid #f2c4d6;background:#fff5f8;color:#d96a92;border-radius:999px;padding:6px;font-size:12px;cursor:pointer}.empty{text-align:center;color:#8a707c;padding:50px 16px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>動畫清單｜3,140 部動畫搜尋・季數・完結狀態・評分</title>
+    <meta name="description" content="動畫清單收錄 3,140 部動畫，可搜尋名稱、依狀態/類型/完結篩選，查看開播日期、集數、季數與網路評分，登入後管理自己的觀看清單。">
+    <link rel="canonical" href="https://ciansi0716.github.io/anime-list/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="動畫清單">
+    <meta property="og:description" content="3,140 部動畫搜尋・季數・完結狀態・評分，一頁找齊。">
+    <meta property="og:url" content="https://ciansi0716.github.io/anime-list/">
+    <!-- AdSense: 審核通過後把官方 script 貼在這裡（ca-pub-XXXXXXXXXXXXXXXX 換成發布商 ID），
+         同時把 .ad-slot placeholder 換成 <ins class="adsbygoogle"> 廣告單元，並更新 ads.txt。 -->
+    <!-- 每次開啟自動帶時間戳載入最新版，主畫面捷徑不用改網址 -->
+    <script>
+      window.__assetVersion = Date.now();
+      document.write('<link rel="stylesheet" href="style.css?v=' + window.__assetVersion + '">');
+    </script>
 </head>
 <body>
-<header>
-<div class="ribbon">🎀 ANIME LIST 🎀</div>
-<h1>動畫清單</h1>
-<div class="sub" id="sub">載入中…</div>
-<div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap"><button id="tabCatalog" class="tab on">📚 動畫目錄</button><button id="tabMine" class="tab">🎀 我的清單</button><button id="authBtn" class="tab">Google 登入</button></div><div id="authNote" style="font-size:12px;color:#b07d92;margin-top:6px"></div>
-</header>
-<div class="controls">
-<input class="search" id="q" type="search" placeholder="🔍 搜尋動畫名稱…" aria-label="搜尋動畫名稱">
-<div class="row">
-<select id="fin" aria-label="完結狀態"><option value="">全部狀態</option><option value="已完結">已完結</option><option value="未完結">未完結</option></select>
-<select id="year" aria-label="年份"><option value="">全部年份</option></select>
-<select id="sort" aria-label="排序">
-<option value="date-desc">日期 新→舊</option><option value="date-asc">日期 舊→新</option>
-<option value="score-desc">網評 高→低</option><option value="score-asc">網評 低→高</option>
-</select>
-</div>
-</div>
-<div style="padding:10px 12px 0"><button id="newBtn" class="tab" style="width:100%" hidden>＋ 新增目錄沒有的動畫</button></div><div class="count" id="count"></div>
-<main class="grid" id="grid"></main>
-<div class="empty" id="empty" hidden>找不到符合的動畫，換個關鍵字試試。</div>
-<button class="more" id="more" hidden>載入更多</button>
-<footer>
-<div class="ad-slot" style="margin-bottom:16px">📢 廣告</div>
-動畫清單・資料更新 <span id="updated"></span><br>
-圖片與評分來自公開資料庫，版權屬原權利人所有。<br>
-<a href="privacy.html">隱私權政策</a>
-</footer>
-<dialog id="dlg">
-<img class="dimg" id="dimg" alt="">
-<div class="dbody"><div class="dname" id="dname"></div><div class="dinfo" id="dinfo"></div>
-<div id="editBox" style="margin-top:12px;display:grid;gap:8px">
-<select id="eStatus" style="width:100%"><option>未觀看</option><option>觀看中</option><option>已觀看</option><option>沒興趣</option></select>
-<select id="eRating" style="width:100%"><option value="">我的評分（未評）</option><option value="5">🩷 5</option><option value="4">🩷 4</option><option value="3">🧡 3</option><option value="2">❌ 2</option><option value="1">❌ 1</option></select>
-<textarea id="eNote" placeholder="我的備註（只有自己看得到）" rows="2" style="width:100%;border:1px solid #f2c4d6;border-radius:12px;padding:10px;font-size:15px"></textarea>
-<button class="close" id="saveBtn" style="margin-top:0">加入／儲存到我的清單</button>
-<button class="close" id="delBtn" style="margin-top:0;background:#fff;color:#d33;border:1px solid #f3b8b8" hidden>從我的清單刪除</button>
-</div>
-<button class="close" onclick="document.getElementById('dlg').close()">關閉</button></div>
-</dialog>
-<script src="firebase-config.js"></script>
-<script>
-const PAGE=60;let items=[],filtered=[],shown=0,mode='catalog',mine=[],user=null,current=null,fb=null;const keyOf=x=>x.key||((x.name||'')+'|'+(x.date||''));
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-fetch('data.json').then(r=>r.json()).then(d=>{
-  items=d.items;$('updated').textContent=d.updated;
-  $('sub').textContent=d.count.toLocaleString()+' 部動畫・搜尋・完結狀態・評分';
-  const years=[...new Set(items.map(x=>(x.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort().reverse();
-  $('year').innerHTML='<option value="">全部年份</option>'+years.map(y=>`<option value="${y}">${y} 年</option>`).join('');
-  apply();
-}).catch(()=>{$('sub').textContent='資料載入失敗，請重新整理。';});
-function apply(){
-  const q=$('q').value.trim().toLowerCase(),fin=$('fin').value,year=$('year').value,sort=$('sort').value;
-  const src=mode==='mine'?mine:items;
-  filtered=src.filter(x=>(!q||x.name.toLowerCase().includes(q))&&(!fin||x.finished===fin)&&(!year||(x.date||'').startsWith(year)));
-  const key=sort.startsWith('date')?x=>x.date||'':x=>x.webScore??-1;
-  filtered.sort((a,b)=>{const ka=key(a),kb=key(b);return sort.endsWith('desc')?(kb>ka?1:kb<ka?-1:0):(ka>kb?1:ka<kb?-1:0);});
-  shown=0;$('grid').innerHTML='';
-  $('count').textContent='共 '+filtered.length.toLocaleString()+' 部';
-  $('empty').hidden=filtered.length>0;
-  render();
-}
-function card(x,i){
-  const fin=x.finished?`<span class="fin ${x.finished==='已完結'?'done':'ing'}">${x.finished}</span>`:'';
-  const score=x.webScore!=null?`<span class="score">⭐ ${x.webScore.toFixed(1)}</span>`:'';
-  const info=[x.date,x.episodes?x.episodes+' 集':null].filter(Boolean).join('・');
-  return `<article class="card" data-i="${i}" tabindex="0"><div class="thumb">${fin}<img loading="lazy" src="${esc(x.image)}" alt="${esc(x.name)}" referrerpolicy="no-referrer" onerror="this.remove()">${score}</div><div class="meta"><div class="name">${esc(x.name)}</div><div class="info">${esc(info)}</div>${mode==='mine'?`<div class="info">${esc(x.status||'未觀看')}${x.rating?'・我的評分 '+x.rating:''}</div>`:`<button class="addbtn" data-add="${i}">${mine.some(m=>keyOf(m)===keyOf(x))?'✓ 已在我的清單':'＋ 加入我的清單'}</button>`}</div></article>`;
-}
-function render(){
-  const next=filtered.slice(shown,shown+PAGE);let html='';
-  next.forEach((x,j)=>{const i=shown+j;html+=card(x,i);if((i+1)%12===0)html+='<div class="ad-slot">📢 廣告</div>';});
-  $('grid').insertAdjacentHTML('beforeend',html);
-  shown+=next.length;$('more').hidden=shown>=filtered.length;
-}
-$('more').onclick=render;
-['q','fin','year','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',apply));
-$('grid').addEventListener('click',e=>{
-  const add=e.target.closest('[data-add]');
-  if(add){e.stopPropagation();openEdit(filtered[+add.dataset.add]);return;}
-  const c=e.target.closest('.card');if(!c)return;openEdit(filtered[+c.dataset.i]);
-});
-function openEdit(x){
-  current=x;const m=mine.find(v=>keyOf(v)===keyOf(x));
-  $('dimg').src=x.image||'';$('dimg').alt=x.name;$('dname').textContent=x.name;
-  $('dinfo').innerHTML=[x.date?'開播日期：'+esc(x.date):null,x.episodes?'集數：'+x.episodes+' 集':null,
-    x.finished?'狀態：'+esc(x.finished):null,x.webScore!=null?'網路評分：⭐ '+x.webScore.toFixed(1):null].filter(Boolean).join('<br>');
-  $('eStatus').value=(m&&m.status)||'未觀看';$('eRating').value=(m&&m.rating)||'';
-  $('eNote').value=(m&&m.note)||'';$('delBtn').hidden=!m;
-  $('saveBtn').textContent=m?'儲存修改':'加入我的清單';
-  $('dlg').showModal();
-}
 
-// ---- 個人清單：Firebase（有設定時）或本機示範儲存 ----
-const LS='anime-list-mine-v1';
-function localLoad(){try{mine=JSON.parse(localStorage.getItem(LS))||[]}catch{mine=[]}}
-function localSave(){localStorage.setItem(LS,JSON.stringify(mine))}
-async function initAuth(){
-  if(!window.FIREBASE_CONFIG){localLoad();$('authBtn').textContent='示範模式（本機儲存）';
-    $('authNote').textContent='Firebase 尚未設定：清單只存在這台裝置。設定後改為 Google 登入雲端同步。';return;}
-  const [{initializeApp},{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged},
-         {getFirestore,collection,getDocs,doc,setDoc,deleteDoc}] = await Promise.all([
-    import('https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js'),
-    import('https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js')]);
-  const app=initializeApp(window.FIREBASE_CONFIG);
-  fb={auth:getAuth(app),db:getFirestore(app),GoogleAuthProvider,signInWithPopup,signOut,
-      collection,getDocs,doc,setDoc,deleteDoc};
-  onAuthStateChanged(fb.auth,async u=>{user=u;
-    $('authBtn').textContent=u?('登出（'+(u.displayName||u.email)+'）'):'Google 登入';
-    if(u){const snap=await fb.getDocs(fb.collection(fb.db,'users',u.uid,'items'));
-      mine=snap.docs.map(d=>({key:d.id,...d.data()}));}
-    else mine=[];
-    if(mode==='mine')apply();});
-  $('authBtn').onclick=()=>user?fb.signOut(fb.auth)
-    :fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()).catch(e=>alert('登入失敗：'+e.message));
-}
-initAuth();
-function requireLogin(){if(window.FIREBASE_CONFIG&&!user){alert('請先用 Google 登入，才能管理自己的清單。');return false;}return true;}
-async function persist(item,del){
-  if(fb&&user){const ref=fb.doc(fb.db,'users',user.uid,'items',item.key);
-    if(del)await fb.deleteDoc(ref);else await fb.setDoc(ref,item);}
-  else localSave();
-}
-$('saveBtn').onclick=async()=>{
-  if(!requireLogin())return;
-  const base=current.isNew?{name:$('dname').textContent.trim(),date:null,episodes:null,image:null,webScore:null,finished:null}:current;
-  if(!base.name)return alert('請輸入動畫名稱');
-  const item={key:keyOf(base),name:base.name,date:base.date||null,episodes:base.episodes||null,
-    image:base.image||null,webScore:base.webScore??null,finished:base.finished||null,
-    status:$('eStatus').value,rating:$('eRating').value?+$('eRating').value:null,
-    note:$('eNote').value.trim(),updatedAt:Date.now()};
-  const i=mine.findIndex(m=>m.key===item.key);
-  if(i>=0)mine[i]=item;else mine.unshift(item);
-  await persist(item,false);$('dlg').close();apply();
-};
-$('delBtn').onclick=async()=>{
-  if(!requireLogin())return;const m=mine.find(v=>keyOf(v)===keyOf(current));if(!m)return;
-  if(!confirm('從我的清單刪除「'+m.name+'」？'))return;
-  mine=mine.filter(v=>v.key!==m.key);await persist(m,true);$('dlg').close();apply();
-};
-function setMode(m){mode=m;$('tabCatalog').classList.toggle('on',m==='catalog');
-  $('tabMine').classList.toggle('on',m==='mine');$('newBtn').hidden=m!=='mine';apply();}
-$('tabCatalog').onclick=()=>setMode('catalog');
-$('tabMine').onclick=()=>{if(requireLogin())setMode('mine');};
-$('newBtn').onclick=()=>{
-  if(!requireLogin())return;const name=prompt('輸入動畫名稱');if(!name||!name.trim())return;
-  openEdit({name:name.trim(),date:null,episodes:null,image:null,webScore:null,finished:null,isNew:true,key:name.trim()+'|custom'+Date.now()});
-};
-</script>
+    <header>
+        <div class="controls-bar">
+            <div class="search-row">
+                <input type="text" id="search-input" placeholder="🔍 搜尋動畫名稱..." />
+                <button id="btn-sync" type="button" class="sync-btn" aria-expanded="false">Google 登入</button>
+                <div class="zoom-control" aria-label="卡片放大">
+                    <button id="btn-zoom-out" type="button" aria-label="縮小卡片">−</button>
+                    <span id="zoom-label">100%</span>
+                    <button id="btn-zoom-in" type="button" aria-label="放大卡片">+</button>
+                </div>
+                <button id="btn-add" class="action-btn add-btn">+ 新增</button>
+            </div>
+        <div id="sync-panel" class="sync-panel" style="display:none">
+            <div id="sync-status">登入狀態確認中…</div>
+            <div id="sync-error" style="display:none"></div>
+            <div id="sync-last">登入後，你的狀態、評分、備註只存在你自己的清單。</div>
+            <div id="sync-cleanup" style="display:none"></div>
+            <button id="btn-resync" type="button" class="resync-btn">Google 登入／登出</button>
+        </div>
+            <div class="filter-row">
+            <select id="category-filter">
+                <option value="all">狀態：全部</option>
+                <option value="unwatched">未看完</option>
+                <option value="partial_watched">部分看完</option>
+                <option value="dropped">沒興趣</option>
+                <option value="watched">已觀看</option>
+            </select>
+            <select id="type-filter">
+                <option value="all">類型：全部</option>
+                <option value="single">單季</option>
+                <option value="multi">多季</option>
+            </select>
+            <select id="finished-filter">
+                <option value="all">完結：全部</option>
+                <option value="finished">已完結</option>
+                <option value="partial_finished">部分完結</option>
+                <option value="unfinished">未完結</option>
+                <option value="unknown">未知</option>
+            </select>
+            <select id="sort-select">
+                <option value="newest">日期：新 → 舊</option>
+                <option value="oldest">日期：舊 → 新</option>
+                <option value="id_asc">編號：小 → 大</option>
+                <option value="id_desc">編號：大 → 小</option>
+                <option value="rating_desc">我的評分：高 → 低</option>
+                <option value="rating_asc">我的評分：低 → 高</option>
+                <option value="web_desc">網評：高 → 低</option>
+                <option value="seasons_desc">季數：多 → 少</option>
+                <option value="seasons_asc">季數：少 → 多</option>
+            </select>
+            </div>
+        </div>
+    </header>
+
+    <div id="anime-grid" class="grid-container">
+        <p class="loading-text">正在讀取資料...</p>
+    </div>
+    
+    <div id="detail-modal" class="modal">
+        <div class="modal-content detail-content">
+            <div class="detail-hero">
+                <img id="modal-img" src="" alt="封面圖">
+                <div id="modal-finished" class="finished-badge" style="display:none"></div>
+                <span class="close-btn" onclick="closeModal('detail-modal')">&times;</span>
+<h2 id="modal-title" contenteditable="true" spellcheck="false" title="點一下直接改名稱">標題</h2>
+                <div class="score-overlay" id="modal-score-overlay" style="display:none"></div>
+            </div>
+            <div class="detail-body">
+                <div class="detail-tags">
+                    <select id="modal-status" aria-label="狀態">
+                        <option value="unwatched">⚪未觀看</option>
+                        <option value="watched">🟢已觀看</option>
+                        <option value="dropped">🟠沒興趣</option>
+                    </select>
+                    <span class="detail-tag" id="modal-eps">--</span>
+                    <span class="detail-tag" id="modal-date">--</span>
+                    <button id="btn-edit" type="button" title="修改">✏️</button>
+                </div>
+                <div class="detail-tags detail-tags-2">
+                    <span class="detail-my-rating" id="modal-my-rating" style="display:none">我的評分：<span id="modal-stars" class="modal-stars"></span></span>
+                    <span class="detail-note-wrap">備註：<span id="modal-note" contenteditable="true" spellcheck="false" title="點一下直接打字"></span></span>
+                </div>
+                <div id="related-series-area" style="display:none;">
+                    <h4>🎀 同系列作品</h4>
+                    <div id="related-list" class="related-list"></div>
+                </div>
+                <div class="modal-links">
+                    <a id="link-bahamut" href="#" target="_blank" class="btn-link baha">動畫瘋</a>
+                    <a id="link-bilibili" href="#" target="_blank" class="btn-link bili">Bilibili</a>
+                    <a id="link-google" href="#" target="_blank" rel="noopener" class="btn-link google">Google</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="form-modal" class="modal">
+        <div class="modal-content form-content">
+            <div class="form-header">
+                <h2 id="form-header-title">🎀 編輯動畫</h2>
+                <button id="btn-delete" type="button" class="delete-btn" style="display:none;">刪除</button>
+                <span class="close-btn" onclick="closeModal('form-modal')">&times;</span>
+            </div>
+            <form id="anime-form">
+                <input type="hidden" id="form-action">
+                <div class="form-group">
+                    <label>名稱</label>
+                    <input type="text" id="form-title-input" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group grow"><label>編號</label><input type="text" id="form-id" placeholder="0372-01" required></div>
+                    <div class="form-group grow"><label>日期</label><input type="date" id="form-date"></div>
+                    <div class="form-group eps"><label>集數</label><input type="text" id="form-eps"></div>
+                </div>
+                <div class="form-group">
+                    <label>圖片連結</label>
+                    <input type="text" id="form-img" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>備註</label>
+                    <input type="text" id="form-note">
+                </div>
+                <div class="form-row status-rating-row">
+                    <div class="form-group grow">
+                        <label>狀態</label>
+                        <select id="form-status-select">
+                            <option value="watched">🟢 已觀看</option>
+                            <option value="unwatched">⚪ 未觀看</option>
+                            <option value="dropped">🟠 沒興趣</option>
+                        </select>
+                    </div>
+                    <div class="form-group grow">
+                        <label>我的評分</label>
+                        <div id="form-stars" class="form-stars"></div>
+                        <input type="hidden" id="form-rating">
+                    </div>
+                    <div class="form-group type-group">
+                        <label>類型</label>
+                        <select id="form-sheet-select">
+                            <option value="單季">單季</option>
+                            <option value="多季">多季</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="action-btn submit-btn">儲存</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="ad-slot" style="margin-bottom:16px">📢 廣告</div>
+        動畫清單・圖片與評分來自公開資料庫，版權屬原權利人所有。<br>
+        <a href="privacy.html">隱私權政策</a>
+    </footer>
+    <script src="firebase-config.js"></script>
+    <script>
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'script.js?v=' + (window.__assetVersion || Date.now());
+      document.body.appendChild(s);
+    </script>
 </body>
 </html>

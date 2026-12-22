@@ -1,0 +1,13 @@
+rules_version = '2';
+// 個人清單：users/{uid}/items/{itemId}，只能讀寫自己的資料。
+// 共用目錄是靜態 data.json，不進 Firestore。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/items/{itemId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

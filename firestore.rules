@@ -1,10 +1,17 @@
 rules_version = '2';
 // 個人清單：users/{uid}/items/{itemId}，只能讀寫自己的資料。
-// 共用目錄是靜態 data.json，不進 Firestore。
+// 共用目錄更新：catalog/{itemId}，所有人可讀，只有站長可寫。
+// 共用目錄主體是靜態 data.json，前端載入時與 catalog 更新合併。
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid}/items/{itemId} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /catalog/{itemId} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == 'rita99866@gmail.com'
+        && request.auth.token.email_verified == true;
     }
     match /{document=**} {
       allow read, write: if false;

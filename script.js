@@ -26,7 +26,7 @@ function updateSyncUI() {
     const status = document.getElementById('sync-status');
     if (btn) btn.textContent = currentUser ? '登出' : (window.FIREBASE_CONFIG ? 'Google 登入' : '示範模式');
     if (status) status.textContent = currentUser
-        ? '已登入：' + (currentUser.displayName || currentUser.email || '')
+        ? '已登入：' + (currentUser.displayName || currentUser.email || '') + (isAdmin() ? '（站長：新增/編輯可存共用目錄）' : '')
         : (window.FIREBASE_CONFIG ? '尚未登入：登入後清單會雲端同步。'
                                   : '示範模式：清單只存在這台裝置，Firebase 設定後改為 Google 登入同步。');
 }
@@ -67,7 +67,11 @@ function normalizeAnime(id, d) {
 
 // --- 個人清單 overlay：status/rating/note/自訂欄位/deleted，key = 動畫編號 ---
 let catalogData = [];
+let staticCatalogData = [];
+let catalogOverrides = new Map();
 let personalMap = new Map();
+const ADMIN_EMAIL = window.ADMIN_EMAIL || 'rita99866@gmail.com';
+function isAdmin() { return !!(currentUser && currentUser.email === ADMIN_EMAIL); }
 let currentUser = null;
 let fb = null;
 const LS_KEY = 'anime-list-mine-v2';
@@ -77,17 +81,21 @@ function rebuildData() {
     for (const item of catalogData) byId.set(String(item.id), { ...item });
     for (const [id, p] of personalMap) {
         if (p.deleted) { byId.delete(String(id)); continue; }
+        const inCatalog = byId.has(String(id));
         const base = byId.get(String(id)) || normalizeAnime(id, p);
         const merged = { ...base };
-        for (const k of ['title','date','episodes','image','type','rating','note']) {
+        // 目錄項目：個人 overlay 只套狀態/評分/備註，目錄欄位以共用目錄為準，
+        // 站長更新集數/完結/名稱後所有人跟著更新，不被舊個人副本蓋掉。
+        const keys = inCatalog ? ['rating','note'] : ['title','date','episodes','image','type','rating','note'];
+        for (const k of keys) {
             if (p[k] !== undefined && p[k] !== null && p[k] !== '') merged[k] = p[k];
         }
         if (p.status) {
             merged.status = p.status;
             merged.statusText = { watched:'已觀看', unwatched:'未觀看', dropped:'沒興趣' }[p.status] || '未觀看';
         }
-        if (p.webScore !== undefined && p.webScore !== null) merged.webScore = p.webScore;
-        if (p.finished !== undefined && p.finished !== null) merged.finished = p.finished;
+        if (!inCatalog && p.webScore !== undefined && p.webScore !== null) merged.webScore = p.webScore;
+        if (!inCatalog && p.finished !== undefined && p.finished !== null) merged.finished = p.finished;
         byId.set(String(id), merged);
     }
     allAnimeData = [...byId.values()];
@@ -105,6 +113,34 @@ async function persistPersonal(id) {
         const ref = fb.doc(fb.db, 'users', currentUser.uid, 'items', String(id));
         if (p) await fb.setDoc(ref, p); else await fb.deleteDoc(ref);
     } else localSave();
+}
+function applyCatalogOverrides() {
+    const byId = new Map(staticCatalogData.map(i => [String(i.id), { ...i }]));
+    for (const [id, o] of catalogOverrides) {
+        if (o.deleted) { byId.delete(String(id)); continue; }
+        const base = byId.get(String(id)) || normalizeAnime(id, o);
+        const merged = { ...base };
+        if (o.title || o.name) merged.title = o.title || o.name;
+        for (const k of ['date','episodes','image','type']) if (o[k] !== undefined && o[k] !== null && o[k] !== '') merged[k] = o[k];
+        if (o.webScore !== undefined && o.webScore !== null && o.webScore !== '') merged.webScore = Number(o.webScore);
+        if (o.finished !== undefined && o.finished !== null) merged.finished = normalizeFinished(o.finished);
+        byId.set(String(id), merged);
+    }
+    catalogData = [...byId.values()];
+}
+async function loadCatalogOverrides() {
+    if (!fb) return;
+    try {
+        const snap = await fb.getDocs(fb.collection(fb.db, 'catalog'));
+        catalogOverrides = new Map(snap.docs.map(d => [d.id, d.data()]));
+        applyCatalogOverrides();
+    } catch (e) { console.warn('共用目錄更新讀取失敗（規則未發布或離線），先用靜態目錄', e); }
+}
+async function persistCatalog(id, data) {
+    if (!isAdmin()) throw new Error('只有站長能更新共用目錄');
+    await fb.setDoc(fb.doc(fb.db, 'catalog', String(id)), { ...data, updatedAt: Date.now() });
+    catalogOverrides.set(String(id), { ...data });
+    applyCatalogOverrides();
 }
 function requireLogin() {
     if (window.FIREBASE_CONFIG && !currentUser) {
@@ -125,6 +161,8 @@ async function initAuth() {
            signInWithPopup: authMod.signInWithPopup, signOut: authMod.signOut,
            collection: fsMod.collection, getDocs: fsMod.getDocs,
            doc: fsMod.doc, setDoc: fsMod.setDoc, deleteDoc: fsMod.deleteDoc };
+    await loadCatalogOverrides();
+    rebuildData(); applyFilterAndSort();
     authMod.onAuthStateChanged(fb.auth, async (u) => {
         currentUser = u;
         if (u) {
@@ -139,7 +177,8 @@ async function fetchAnimeData() {
         gridContainer.innerHTML = '<p class="loading-text">資料載入中，請稍候...</p>';
         const res = await fetch('data.json');
         const data = await res.json();
-        catalogData = data.items.map(d => normalizeAnime(d.id, d));
+        staticCatalogData = data.items.map(d => normalizeAnime(d.id, d));
+        applyCatalogOverrides();
         rebuildData();
         applyFilterAndSort();
         initAuth();
@@ -547,9 +586,15 @@ function openDetailModalInner(anime) {
 async function saveAnimeFields(anime, changes) {
     if (!requireLogin()) return;
     const statusMap = { TRUE:'watched', FALSE:'unwatched', '沒興趣':'dropped' };
+    if (changes.title !== undefined && isAdmin()) {
+        try { await persistCatalog(anime.id, { title: changes.title, date: anime.date || '', episodes: anime.episodes || '', image: anime.image || '', type: anime.type || 'single', finished: anime.finished ?? null, webScore: anime.webScore ?? null, deleted: false }); } catch (e) { console.error('共用目錄更新失敗', e); }
+    }
+    const inCatalog = catalogData.some(c => String(c.id) === String(anime.id));
     const p = { ...(personalMap.get(String(anime.id)) || {}) };
-    p.title = anime.title; p.date = anime.date || ''; p.episodes = anime.episodes || '';
-    p.image = anime.image || ''; p.type = anime.type || 'single';
+    if (!inCatalog) {
+        p.title = anime.title; p.date = anime.date || ''; p.episodes = anime.episodes || '';
+        p.image = anime.image || ''; p.type = anime.type || 'single';
+    }
     p.rating = anime.rating || ''; p.note = anime.note || '';
     p.status = statusMap[changes.watchStatus] || anime.status;
     if (changes.title !== undefined) p.title = changes.title;
@@ -567,6 +612,14 @@ function openEditForm(anime = null) {
     formModal.style.display = "block";
     const sheetSelect = document.getElementById('form-sheet-select');
     const statusSelect = document.getElementById('form-status-select');
+    const adminRow = document.getElementById('admin-scope-row');
+    if (adminRow) adminRow.style.display = isAdmin() ? '' : 'none';
+    const scopeSelect = document.getElementById('form-scope-select');
+    if (scopeSelect) scopeSelect.value = 'catalog';
+    const finSelect = document.getElementById('form-finished-select');
+    if (finSelect) finSelect.value = anime ? (anime.finished === true ? 'true' : anime.finished === false ? 'false' : '') : '';
+    const wsInput = document.getElementById('form-webscore');
+    if (wsInput) wsInput.value = anime && anime.webScore !== null && anime.webScore !== undefined ? anime.webScore : '';
 
     if (anime) {
         document.getElementById('form-header-title').innerText = "🎀 編輯動畫";
@@ -615,6 +668,32 @@ animeForm.onsubmit = async (e) => {
     btn.innerText = "處理中..."; btn.disabled = true;
     try {
         const newId = document.getElementById('form-id').value.trim();
+        const scope = isAdmin() ? (document.getElementById('form-scope-select')?.value || 'catalog') : 'personal';
+        if (scope === 'catalog') {
+            const fin = document.getElementById('form-finished-select')?.value;
+            const ws = document.getElementById('form-webscore')?.value;
+            await persistCatalog(newId, {
+                title: document.getElementById('form-title-input').value,
+                date: document.getElementById('form-date').value,
+                episodes: document.getElementById('form-eps').value,
+                image: document.getElementById('form-img').value,
+                type: document.getElementById('form-sheet-select').value === '多季' ? 'multi' : 'single',
+                finished: fin === 'true' ? true : fin === 'false' ? false : null,
+                webScore: ws === '' || ws === undefined ? null : Number(ws),
+                deleted: false,
+            });
+            // 站長自己的狀態/評分/備註仍存個人清單
+            const pp = { ...(personalMap.get(String(newId)) || {}) };
+            pp.status = document.getElementById('form-status-select').value;
+            pp.rating = document.getElementById('form-rating').value;
+            pp.note = document.getElementById('form-note').value;
+            delete pp.deleted;
+            personalMap.set(String(newId), pp);
+            await persistPersonal(newId);
+            closeModal('form-modal');
+            rebuildData(); applyFilterAndSort();
+            return;
+        }
         const p = { ...(personalMap.get(String(newId)) || {}) };
         p.title = document.getElementById('form-title-input').value;
         p.date = document.getElementById('form-date').value;
@@ -638,6 +717,14 @@ async function deleteAnime(anime) {
     if (!requireLogin()) return;
     if (!confirm(`確定要刪除「${anime.title}」嗎？`)) return;
     try {
+        const scope = isAdmin() ? (document.getElementById('form-scope-select')?.value || 'catalog') : 'personal';
+        if (scope === 'catalog') {
+            await persistCatalog(anime.id, { deleted: true });
+            alert("已從共用目錄刪除！");
+            closeModal('form-modal'); closeModal('detail-modal');
+            rebuildData(); applyFilterAndSort();
+            return;
+        }
         const isCatalog = catalogData.some(c => String(c.id) === String(anime.id));
         if (isCatalog) personalMap.set(String(anime.id), { deleted: true });
         else personalMap.delete(String(anime.id));

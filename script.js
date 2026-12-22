@@ -395,7 +395,7 @@ function rowHtml(anime, group, isRep, filtering, hideExpand = false) {
             ${cardScore ? `<div class="score-overlay">${escapeHtml(cardScore)}</div>` : ''}
         </div>
         <div class="row-info">
-            <h3>${escapeHtml(anime.title)}</h3>
+            <h3>${/^\d{4}-\d{2}$/.test(String(anime.id)) ? `<a class="seo-link" href="anime/${escapeHtml(anime.id)}.html" style="color:inherit;text-decoration:none;">${escapeHtml(anime.title)}</a>` : escapeHtml(anime.title)}</h3>
             <p class="row-meta">${escapeHtml(anime.date || '')}</p>
             <div class="row-bottom">
                 ${(isRep && group.members.length > 1 && group.members.every(m => m.status === 'watched')) ? '<span class="status-badge all-watched">全看完</span>' : `<span class="status-badge ${anime.status}">${anime.statusText}</span>`}
@@ -471,6 +471,7 @@ function renderAnime(groupList, filtering, finishedFilter = 'all') {
 // 重繪後不用重新綁定，也不會被卡片點擊攔截；
 // 展開/收起只局部增刪該系列的季卡片，不整頁重繪、不跳捲動位置。
 gridContainer.addEventListener('click', (e) => {
+    if (e.target.closest('a.seo-link')) return; // 標題連結到 SEO 專屬頁，不開彈窗
     const btn = e.target.closest('.expand-btn');
     if (btn) {
         e.preventDefault();

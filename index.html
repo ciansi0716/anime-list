@@ -42,6 +42,24 @@
             <div id="sync-last">登入後，你的狀態、評分、備註只存在你自己的清單。</div>
             <div id="sync-cleanup" style="display:none"></div>
             <button id="btn-resync" type="button" class="resync-btn">Google 登入／登出</button>
+            <div class="ie-box">
+                <div class="ie-title">匯入／匯出</div>
+                <div class="ie-sub">登入後使用，只處理你自己的評分、備註、狀態</div>
+                <div class="ie-card">
+                    <div class="ie-card-title">📤 匯出我的資料</div>
+                    <div class="ie-desc">下載備份，換帳號也能帶走</div>
+                    <div class="ie-row">
+                        <button id="btn-export-csv" type="button" class="ie-btn">匯出 CSV</button>
+                        <button id="btn-export-json" type="button" class="ie-btn ie-btn-light">匯出 JSON</button>
+                    </div>
+                </div>
+                <div class="ie-card">
+                    <div class="ie-card-title">📥 匯入資料</div>
+                    <div class="ie-desc">上傳之前匯出的 CSV／JSON，依編號對應還原</div>
+                    <button id="btn-import" type="button" class="ie-btn ie-btn-light ie-btn-full">選擇檔案匯入</button>
+                    <input id="import-file" type="file" accept=".csv,.json,text/csv,application/json" style="display:none">
+                </div>
+            </div>
         </div>
             <div class="filter-row">
             <select id="category-filter">

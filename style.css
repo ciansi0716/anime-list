@@ -485,3 +485,16 @@ html, body { touch-action: manipulation; }
 .ad-slot{grid-column:1/-1;border:2px dashed #f2a9c4;border-radius:14px;background:#fff;color:#d96a92;text-align:center;padding:22px 10px;font-size:14px}
 .site-footer{text-align:center;color:#8a707c;font-size:13px;padding:18px 16px 34px;line-height:1.9}
 .site-footer a{color:#d96a92}
+
+/* 匯入／匯出（登入面板內，粉白卡片） */
+.ie-box { margin-top:14px; border-top:1px dashed #ffd6e2; padding-top:12px; }
+.ie-title { font-size:1.05rem; font-weight:800; color:#4a2c3a; }
+.ie-sub { font-size:.8rem; color:#b06a83; margin:2px 0 10px; }
+.ie-card { background:#fff7fa; border:1px solid #ffe0ec; border-radius:16px; padding:12px; margin-top:10px; }
+.ie-card-title { font-weight:700; }
+.ie-desc { font-size:.8rem; color:#999; margin:4px 0 10px; line-height:1.5; }
+.ie-row { display:flex; gap:8px; }
+.ie-btn { flex:1; border:none; background:#ff7fab; color:#fff; border-radius:999px; padding:10px 0; font-size:.9rem; font-weight:700; cursor:pointer; }
+.ie-btn-light { background:#fff; border:1px solid #ffb7d1; color:#c24b78; }
+.ie-btn-full { width:100%; }
+.ie-btn:active { opacity:.85; }

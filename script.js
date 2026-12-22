@@ -171,7 +171,8 @@ async function initAuth() {
            GoogleAuthProvider: authMod.GoogleAuthProvider,
            signInWithPopup: authMod.signInWithPopup, signOut: authMod.signOut,
            collection: fsMod.collection, getDocs: fsMod.getDocs,
-           doc: fsMod.doc, setDoc: fsMod.setDoc, deleteDoc: fsMod.deleteDoc };
+           doc: fsMod.doc, setDoc: fsMod.setDoc, deleteDoc: fsMod.deleteDoc,
+           writeBatch: fsMod.writeBatch };
     await loadCatalogOverrides();
     rebuildData(); applyFilterAndSort();
     authMod.onAuthStateChanged(fb.auth, async (u) => {
@@ -843,3 +844,125 @@ function renderFormStars() {
 renderFormStars();
 
 fetchAnimeData();
+// --- 匯入／匯出個人資料（登入後，入口在登入面板） ---
+const IE_STATUS_TEXT = { unwatched:'未看完', partial_watched:'部分看完', dropped:'沒興趣', watched:'已觀看' };
+const IE_STATUS_CODE = { '未看完':'unwatched', '未觀看':'unwatched', unwatched:'unwatched',
+    '部分看完':'partial_watched', partial_watched:'partial_watched',
+    '沒興趣':'dropped', dropped:'dropped', '已觀看':'watched', watched:'watched' };
+function ieRows() {
+    const names = new Map(allAnimeData.map(a => [String(a.id), a.title]));
+    const rows = [];
+    for (const [id, p] of personalMap) {
+        if (!p || p.deleted) continue;
+        if (!p.status && !p.rating && !p.note && !p.title) continue;
+        rows.push({ id: String(id), name: p.title || names.get(String(id)) || '',
+            status: IE_STATUS_TEXT[p.status] || '', rating: p.rating ?? '', note: p.note || '' });
+    }
+    return rows.sort((a, b) => a.id.localeCompare(b.id));
+}
+function ieDownload(filename, text, type) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type }));
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function ieStamp() { return new Date().toISOString().slice(0, 10).replace(/-/g, ''); }
+function exportCSV() {
+    if (!requireLogin()) return;
+    const rows = ieRows();
+    const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = '\ufeff編號,名稱,狀態,評分,備註\n' +
+        rows.map(r => [r.id, r.name, r.status, r.rating, r.note].map(esc).join(',')).join('\n');
+    ieDownload('動畫清單_我的資料_' + ieStamp() + '.csv', csv, 'text/csv;charset=utf-8');
+    alert('已匯出 ' + rows.length + ' 筆 CSV。');
+}
+function exportJSON() {
+    if (!requireLogin()) return;
+    const rows = ieRows().map(r => ({ 編號:r.id, 名稱:r.name, 狀態:r.status, 評分:r.rating, 備註:r.note }));
+    ieDownload('動畫清單_我的資料_' + ieStamp() + '.json',
+        JSON.stringify({ exportedAt: new Date().toISOString(), items: rows }, null, 2), 'application/json');
+    alert('已匯出 ' + rows.length + ' 筆 JSON。');
+}
+function parseCSV(text) {
+    text = text.replace(/^\ufeff/, '');
+    const rows = []; let row = [], cell = '', quoted = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+            if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false; }
+            else cell += c;
+        } else if (c === '"') quoted = true;
+        else if (c === ',') { row.push(cell); cell = ''; }
+        else if (c === '\n' || c === '\r') {
+            if (c === '\r' && text[i + 1] === '\n') i++;
+            row.push(cell); cell = '';
+            if (row.some(v => v.trim() !== '')) rows.push(row);
+            row = [];
+        } else cell += c;
+    }
+    row.push(cell);
+    if (row.some(v => v.trim() !== '')) rows.push(row);
+    if (!rows.length) return [];
+    const head = rows[0].map(h => h.trim());
+    return rows.slice(1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])));
+}
+function ieNormalize(raw) {
+    const get = (...keys) => { for (const k of keys) if (raw[k] !== undefined && raw[k] !== null) return raw[k]; return ''; };
+    const id = String(get('編號', 'id', 'ID')).trim();
+    if (!id) return null;
+    const data = {};
+    const status = IE_STATUS_CODE[String(get('狀態', 'status')).trim()];
+    if (status) data.status = status;
+    const rating = String(get('評分', 'rating')).trim();
+    if (rating !== '' && !isNaN(Number(rating))) data.rating = String(Math.max(0, Math.min(5, Math.round(Number(rating)))));
+    const note = String(get('備註', 'note'));
+    if (note !== '') data.note = note;
+    const name = String(get('名稱', 'name', 'title')).trim();
+    const inCatalog = catalogData.some(c => String(c.id) === id);
+    if (!inCatalog && name) data.title = name;
+    if (!Object.keys(data).length) return null;
+    return { id, data };
+}
+async function importFile(file) {
+    if (!requireLogin()) return;
+    let rawList;
+    try {
+        const text = await file.text();
+        if (/\.json$/i.test(file.name) || text.trim().startsWith('{') || text.trim().startsWith('[')) {
+            const parsed = JSON.parse(text);
+            rawList = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        } else rawList = parseCSV(text);
+    } catch (e) { alert('檔案讀取失敗，請確認是匯出的 CSV／JSON。'); return; }
+    const items = rawList.map(ieNormalize).filter(Boolean);
+    if (!items.length) { alert('檔案裡沒有可匯入的資料（需要編號欄位）。'); return; }
+    if (!confirm('將匯入 ' + items.length + ' 筆資料，依編號寫回你的清單（狀態／評分／備註會覆蓋同編號的舊值）。確定匯入嗎？')) return;
+    try {
+        if (fb && currentUser) {
+            for (let i = 0; i < items.length; i += 400) {
+                const batch = fb.writeBatch(fb.db);
+                for (const { id, data } of items.slice(i, i + 400)) {
+                    batch.set(fb.doc(fb.db, 'users', currentUser.uid, 'items', id), data, { merge: true });
+                }
+                await batch.commit();
+            }
+        }
+        for (const { id, data } of items) {
+            personalMap.set(id, { ...(personalMap.get(id) || {}), ...data });
+            delete personalMap.get(id).deleted;
+        }
+        if (!fb || !currentUser) localSave();
+        rebuildData(); applyFilterAndSort();
+        alert('匯入完成，共 ' + items.length + ' 筆。');
+    } catch (e) { alert('匯入失敗：' + e.message); }
+}
+document.getElementById('btn-export-csv')?.addEventListener('click', exportCSV);
+document.getElementById('btn-export-json')?.addEventListener('click', exportJSON);
+document.getElementById('btn-import')?.addEventListener('click', () => {
+    if (requireLogin()) document.getElementById('import-file')?.click();
+});
+document.getElementById('import-file')?.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (f) importFile(f);
+});

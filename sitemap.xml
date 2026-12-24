@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ciansi0716.github.io/anime-list/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://ciansi0716.github.io/anime-list/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ciansi0716.github.io/anime-list/about.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://ciansi0716.github.io/anime-list/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://ciansi0716.github.io/anime-list/anime/1670-01.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ciansi0716.github.io/anime-list/anime/1751-01.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ciansi0716.github.io/anime-list/anime/1750-01.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

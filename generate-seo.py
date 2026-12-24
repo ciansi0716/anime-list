@@ -121,11 +121,13 @@ for it in items:
 lines = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
          f'  <url><loc>{BASE}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>',
-         f'  <url><loc>{BASE}/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>']
+         f'  <url><loc>{BASE}/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>',
+         f'  <url><loc>{BASE}/about.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>',
+         f'  <url><loc>{BASE}/contact.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>']
 for it in items:
     lines.append(f'  <url><loc>{BASE}/anime/{it["id"]}.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>')
 lines.append('</urlset>')
 with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
     f.write("\n".join(lines) + "\n")
 
-print(f"generated {len(items)} pages, sitemap urls {len(items)+2}")
+print(f"generated {len(items)} pages, sitemap urls {len(items)+4}")

@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-27",
- "count": 3135,
+ "updated": "2026-12-30",
+ "count": 3133,
  "items": [
   {
    "id": "1670-01",
@@ -16437,33 +16437,13 @@
    "name": "來自深淵（第1期）",
    "date": "2017-07-07",
    "episodes": 13,
-   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScETev3wp2mP_XJd2M7NBhm6o-0LunqWbn7w&s",
+   "image": "https://lain.bgm.tv/pic/cover/l/f7/bf/203526_q2P6P.jpg",
    "webScore": 8.2,
    "finished": "已完結",
    "type": "multi"
   },
   {
-   "id": "0099-04",
-   "name": "來自深淵 烈日的黃金鄉（第2期）",
-   "date": "2022-07-06",
-   "episodes": 12,
-   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScETev3wp2mP_XJd2M7NBhm6o-0LunqWbn7w&s",
-   "webScore": 8.3,
-   "finished": "已完結",
-   "type": "multi"
-  },
-  {
-   "id": "0099-05",
-   "name": "來自深淵 覺醒的神秘（劇場版）",
-   "date": "2026-10-23",
-   "episodes": 1,
-   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScETev3wp2mP_XJd2M7NBhm6o-0LunqWbn7w&s",
-   "webScore": 7.3,
-   "finished": "已完結",
-   "type": "multi"
-  },
-  {
-   "id": "0099-03",
+   "id": "0099-02",
    "name": "來自深淵 深沉靈魂的黎明（劇場版）",
    "date": "2020-01-17",
    "episodes": 1,
@@ -16473,13 +16453,33 @@
    "type": "multi"
   },
   {
-   "id": "0099-02",
-   "name": "來自深淵 劇場系列【第二部】（劇場版）",
-   "date": "2019-01-18",
-   "episodes": 1,
-   "image": "https://lain.bgm.tv/pic/cover/l/2c/34/240799_Q3XyO.jpg",
-   "webScore": 8.2,
+   "id": "0099-03",
+   "name": "來自深淵 烈日的黃金鄉（第2期）",
+   "date": "2022-07-06",
+   "episodes": 12,
+   "image": "https://lain.bgm.tv/pic/cover/l/ae/18/298477_eBaQ8.jpg",
+   "webScore": 8.3,
    "finished": "已完結",
+   "type": "multi"
+  },
+  {
+   "id": "0099-04",
+   "name": "來自深淵 覺醒的神秘（劇場版）",
+   "date": "2026-10-23",
+   "episodes": 1,
+   "image": "https://lain.bgm.tv/pic/cover/l/cf/80/415482_g8Xsr.jpg",
+   "webScore": 7.3,
+   "finished": "已完結",
+   "type": "multi"
+  },
+  {
+   "id": "0099-05",
+   "name": "來自深淵 劇場系列【第二部】（劇場版）",
+   "date": null,
+   "episodes": 1,
+   "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScETev3wp2mP_XJd2M7NBhm6o-0LunqWbn7w&s",
+   "webScore": null,
+   "finished": "未完結",
    "type": "multi"
   },
   {

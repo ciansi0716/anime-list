@@ -770,6 +770,14 @@ window.onclick = (e) => {
 
 // 搜尋/篩選/類型改變時，系列回到預設收起
 const resetExpandAndApply = () => { expandedSeries.clear(); applyFilterAndSort(); };
+// 入口連結參數：?finished=finished 已完結清單、?sort=newest 本季新番
+try {
+    const __params = new URLSearchParams(location.search);
+    const __fin = __params.get('finished');
+    if (__fin && finishedSelect && [...finishedSelect.options].some(o => o.value === __fin)) finishedSelect.value = __fin;
+    const __sort = __params.get('sort');
+    if (__sort && [...sortSelect.options].some(o => o.value === __sort)) sortSelect.value = __sort;
+} catch (e) {}
 searchInput.addEventListener('input', resetExpandAndApply);
 filterSelect.addEventListener('change', resetExpandAndApply);
 typeSelect.addEventListener('change', resetExpandAndApply);

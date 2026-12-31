@@ -498,3 +498,15 @@ html, body { touch-action: manipulation; }
 .ie-btn-light { background:#fff; border:1px solid #ffb7d1; color:#c24b78; }
 .ie-btn-full { width:100%; }
 .ie-btn:active { opacity:.85; }
+
+/* AdSense 修正：導覽與介紹（粉白不變） */
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1100px;margin:0 auto;padding:12px 16px 4px}
+.site-nav .brand{font-weight:800;color:#d14d7e;text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.site-nav nav{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.site-nav nav a{color:#c24b78;text-decoration:none;font-size:.9rem;font-weight:700}
+.intro-card{max-width:1100px;margin:8px auto 4px;padding:0 16px;box-sizing:border-box}
+.intro-card .in{background:#fff;border:1px solid #ffd3e2;border-radius:16px;padding:14px 18px;color:#5b3a44;line-height:1.8}
+.intro-card h1{font-size:1.25rem;color:#d14d7e;margin:0 0 6px}
+.intro-card h2{font-size:1.05rem;color:#d14d7e;margin:0 0 6px}
+.intro-card p{margin:4px 0}
+.intro-card a{color:#d96a92;font-weight:700}
